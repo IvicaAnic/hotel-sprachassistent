@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hotel Adriatik Dalmatia – KI-Voice-Concierge | Ivica Anic</title>
+    <title>Hotel Adriatik Dalmatia – Einfacher Sprach-Concierge | Ivica Anic</title>
     <style>
         :root {
             --primary: #0369a1;
@@ -11,10 +11,10 @@
             --primary-light: #e0f2fe;
             --accent-red: #dc2626;
             --accent-green: #15803d;
-            --bg: #f0f9ff;
+            --bg: #f1f5f9;
             --card-bg: #ffffff;
             --text: #0f172a;
-            --border: #bae6fd;
+            --border: #94a3b8;
         }
 
         * {
@@ -27,25 +27,25 @@
             color: var(--text);
             margin: 0;
             padding: 12px;
-            font-size: 19px;
+            font-size: 21px;
             line-height: 1.45;
             overflow-x: hidden;
         }
 
         .container {
-            max-width: 740px;
+            max-width: 680px;
             margin: 0 auto;
             width: 100%;
         }
 
-        /* Persönliche Visitenkarte */
+        /* Persönliche Visitenkarte (Name, Handy & E-Mail in einer Zeile) */
         .profile-banner {
             background: #0f172a;
             color: white;
-            padding: 14px 16px;
-            border-radius: 16px;
-            margin-bottom: 14px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+            padding: 12px 14px;
+            border-radius: 14px;
+            margin-bottom: 12px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.12);
         }
 
         .profile-top-row {
@@ -53,13 +53,13 @@
             flex-wrap: wrap;
             justify-content: space-between;
             align-items: center;
-            gap: 8px;
-            margin-bottom: 10px;
+            gap: 6px;
+            margin-bottom: 8px;
         }
 
         .profile-name {
             margin: 0;
-            font-size: 19px;
+            font-size: 18px;
             font-weight: bold;
             white-space: nowrap;
         }
@@ -88,9 +88,9 @@
         .badge {
             background: #1e293b;
             border: 1px solid #334155;
-            padding: 4px 10px;
+            padding: 3px 9px;
             border-radius: 20px;
-            font-size: 12.5px;
+            font-size: 12px;
             color: #e2e8f0;
         }
 
@@ -106,68 +106,78 @@
 
         header h1 {
             margin: 0;
-            font-size: clamp(20px, 5.2vw, 27px);
-            overflow-wrap: break-word;
+            font-size: clamp(21px, 5.4vw, 27px);
         }
 
         header p {
-            margin: 6px 0 0 0;
-            font-size: clamp(14px, 3.8vw, 16px);
+            margin: 4px 0 0 0;
+            font-size: 16px;
             opacity: 0.92;
         }
 
-        .header-nav {
-            margin-top: 12px;
-            display: flex;
-            justify-content: center;
-        }
-
-        .staff-link-btn {
-            display: inline-block;
-            background: rgba(255, 255, 255, 0.18);
-            color: white;
-            text-decoration: none;
-            padding: 8px 16px;
-            border-radius: 10px;
-            border: 1px solid rgba(255, 255, 255, 0.45);
-            font-size: 15px;
-            font-weight: bold;
-        }
-
-        /* Sprach- & Zimmer-Leiste */
-        .setup-bar {
+        /* Große Sprach-Flaggen-Buttons (statt kleinem Dropdown) */
+        .lang-bar {
             display: grid;
-            grid-template-columns: 1fr;
-            gap: 10px;
-            background: var(--card-bg);
-            border: 2px solid var(--border);
-            padding: 14px;
-            border-radius: 14px;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
             margin-bottom: 14px;
         }
 
-        @media (min-width: 520px) {
-            .setup-bar {
-                grid-template-columns: 1fr 1fr;
-            }
+        .lang-btn {
+            min-height: 54px;
+            padding: 8px 4px;
+            font-size: clamp(15px, 4vw, 18px);
+            font-weight: bold;
+            background: white;
+            color: var(--text);
+            border: 3px solid #cbd5e1;
+            border-radius: 12px;
+            cursor: pointer;
+            text-align: center;
         }
 
-        .setup-item label {
-            display: block;
-            font-size: 15px;
+        .lang-btn.active {
+            background: var(--primary-light);
+            border-color: var(--primary);
+            color: var(--primary-dark);
+        }
+
+        /* Zimmernummer & Schritt-Karten */
+        .step-card {
+            background: var(--card-bg);
+            border: 3px solid var(--border);
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 14px;
+        }
+
+        .room-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            background: #f8fafc;
+            border: 2px solid #cbd5e1;
+            padding: 12px;
+            border-radius: 12px;
+            margin-bottom: 14px;
+        }
+
+        .room-row label {
+            font-size: 20px;
             font-weight: bold;
             color: var(--primary-dark);
-            margin-bottom: 4px;
         }
 
-        .setup-item select, .setup-item input {
-            width: 100%;
-            height: 48px;
-            font-size: 18px;
-            padding: 6px 12px;
-            border-radius: 10px;
-            border: 2px solid #7dd3fc;
+        .room-row input {
+            width: 130px;
+            height: 54px;
+            font-size: 24px;
+            text-align: center;
             font-weight: bold;
+            border: 3px solid var(--primary);
+            border-radius: 10px;
             background: white;
             color: var(--text);
         }
@@ -184,9 +194,9 @@
 
         .btn-voice {
             width: 100%;
-            min-height: 74px;
+            min-height: 82px;
             padding: 12px;
-            font-size: clamp(19px, 5vw, 24px);
+            font-size: clamp(20px, 5.2vw, 25px);
             font-weight: bold;
             border: none;
             border-radius: 14px;
@@ -210,156 +220,205 @@
         .assistant-box {
             background: var(--primary-light);
             border-left: 6px solid var(--primary);
-            padding: 12px 14px;
+            padding: 14px;
             border-radius: 10px;
             margin-top: 12px;
             text-align: left;
-            font-size: clamp(17px, 4.4vw, 21px);
+            font-size: clamp(19px, 4.8vw, 22px);
             font-weight: 500;
             overflow-wrap: break-word;
-            word-wrap: break-word;
         }
 
         .repeat-btn {
             width: 100%;
-            min-height: 52px;
-            margin-top: 10px;
-            font-size: clamp(16px, 4.2vw, 18px);
+            min-height: 58px;
+            margin-top: 12px;
+            font-size: clamp(18px, 4.5vw, 21px);
             font-weight: bold;
             background: #ffffff;
             color: var(--primary-dark);
-            border: 2px solid var(--primary);
-            border-radius: 10px;
+            border: 3px solid var(--primary);
+            border-radius: 12px;
             cursor: pointer;
         }
 
-        /* Use-Case Kacheln */
-        .card {
-            background: var(--card-bg);
-            border: 2px solid var(--border);
-            border-radius: 16px;
-            padding: 14px;
-            margin-bottom: 14px;
+        /* Nummerierte Senioren-Buttons (1 bis 6) */
+        .step-title {
+            margin: 0 0 14px 0;
+            font-size: clamp(21px, 5.2vw, 25px);
+            color: var(--primary-dark);
+            text-align: center;
         }
 
-        .card h2 {
+        .choice-btn {
+            width: 100%;
+            min-height: 82px;
+            padding: 14px 16px;
+            margin-bottom: 12px;
+            font-size: clamp(19px, 4.8vw, 22px);
+            font-weight: bold;
+            background: #ffffff;
+            color: var(--text);
+            border: 3px solid var(--primary);
+            border-radius: 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            text-align: left;
+        }
+
+        .choice-btn:active {
+            background: var(--primary-light);
+        }
+
+        .num-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 46px;
+            width: 46px;
+            height: 46px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            font-size: 23px;
+            margin-right: 12px;
+            flex-shrink: 0;
+        }
+
+        .btn-left {
+            display: flex;
+            align-items: center;
+            flex: 1;
+            min-width: 0;
+        }
+
+        .btn-label {
+            flex: 1;
+            min-width: 0;
+            overflow-wrap: break-word;
+        }
+
+        .nav-btn {
+            width: 100%;
+            min-height: 62px;
+            margin-top: 6px;
+            font-size: 20px;
+            font-weight: bold;
+            background: #e2e8f0;
+            color: #0f172a;
+            border: 2px solid #94a3b8;
+            border-radius: 12px;
+            cursor: pointer;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Bestätigungs-Modal (Ja / Nein) */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.78);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 1000;
+        }
+
+        .modal-box {
+            background: #ffffff;
+            border: 4px solid var(--primary);
+            border-radius: 20px;
+            max-width: 500px;
+            width: 100%;
+            padding: 22px 18px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+            text-align: center;
+        }
+
+        .modal-title {
             margin: 0 0 12px 0;
-            font-size: clamp(18px, 4.8vw, 21px);
+            font-size: clamp(22px, 5.4vw, 26px);
             color: var(--primary-dark);
         }
 
-        .usecase-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 10px;
+        .modal-body {
+            background: var(--primary-light);
+            border-radius: 12px;
+            padding: 14px;
+            font-size: clamp(19px, 4.6vw, 21px);
+            margin-bottom: 18px;
+            line-height: 1.45;
         }
 
-        @media (min-width: 540px) {
-            .usecase-grid {
+        .modal-actions {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        @media (min-width: 440px) {
+            .modal-actions {
                 grid-template-columns: 1fr 1fr;
             }
         }
 
-        .uc-btn {
-            width: 100%;
-            min-height: 64px;
-            padding: 12px 14px;
-            font-size: clamp(16px, 4.2vw, 18px);
-            font-weight: bold;
-            background: #ffffff;
-            color: var(--text);
-            border: 2px solid var(--primary);
-            border-radius: 12px;
-            cursor: pointer;
-            text-align: left;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .uc-btn:active {
-            background: var(--primary-light);
-        }
-
-        .uc-icon {
-            font-size: 24px;
-            flex-shrink: 0;
-        }
-
-        .uc-text {
-            flex: 1;
-            min-width: 0;
-            overflow-wrap: break-word;
-        }
-
-        /* Personal-Live-Board */
-        .staff-item {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            padding: 12px 0;
-            border-bottom: 1px solid #e2e8f0;
-            font-size: 16px;
-        }
-
-        @media (min-width: 540px) {
-            .staff-item {
-                flex-direction: row;
-                justify-content: space-between;
-                align-items: center;
-            }
-        }
-
-        .staff-info {
-            flex: 1;
-            min-width: 0;
-            overflow-wrap: break-word;
-        }
-
-        .dept-badge {
-            display: inline-block;
-            background: #0369a1;
-            color: white;
-            padding: 3px 8px;
-            border-radius: 6px;
-            font-size: 13px;
-            font-weight: bold;
-            margin-right: 6px;
-        }
-
-        .done-btn {
-            width: 100%;
-            background: #15803d;
+        .btn-modal-yes {
+            min-height: 68px;
+            background: var(--accent-green);
             color: white;
             border: none;
-            padding: 10px 14px;
-            border-radius: 8px;
-            font-size: 15px;
+            border-radius: 12px;
+            font-size: 21px;
             font-weight: bold;
             cursor: pointer;
         }
 
-        @media (min-width: 540px) {
-            .done-btn {
-                width: auto;
-                flex-shrink: 0;
-            }
+        .btn-modal-no {
+            min-height: 68px;
+            background: #e2e8f0;
+            color: #0f172a;
+            border: 2px solid #94a3b8;
+            border-radius: 12px;
+            font-size: 21px;
+            font-weight: bold;
+            cursor: pointer;
         }
 
-        details.info-panel {
-            margin-top: 12px;
+        /* Eingeklappter Demo- & Personal-Bereich unten (lenkt ältere Gäste nicht ab) */
+        details.demo-panel {
+            margin-top: 14px;
             background: #ffffff;
             padding: 14px;
             border-radius: 14px;
             border: 2px solid #cbd5e1;
             font-size: 16px;
-            line-height: 1.5;
         }
 
-        details.info-panel summary {
+        details.demo-panel summary {
             cursor: pointer;
             font-weight: bold;
             color: var(--primary-dark);
+        }
+
+        .staff-link-btn {
+            display: block;
+            text-align: center;
+            background: #0f172a;
+            color: white;
+            text-decoration: none;
+            padding: 12px;
+            border-radius: 10px;
+            font-weight: bold;
+            margin-top: 10px;
         }
     </style>
 </head>
@@ -384,174 +443,340 @@
 
     <!-- HOTEL HEADER -->
     <header>
-        <h1>🌊 Hotel Adriatik Dalmatia – KI-Concierge</h1>
-        <p>24/7 Sprach-Assistent für Hotelgäste (Deutsch • English • Hrvatski)</p>
-        <div class="header-nav">
-            <a href="/personal" class="staff-link-btn">🏨 Personal-Leitstand öffnen (/personal)</a>
-        </div>
+        <h1>🌊 Hotel Adriatik Dalmatia</h1>
+        <p id="headerSubtitle">Ihr persönlicher Sprach-Assistent</p>
     </header>
 
-    <!-- SPRACHE & ZIMMERNUMMER -->
-    <div class="setup-bar">
-        <div class="setup-item">
-            <label for="langSelect">🌍 Sprache / Language / Jezik:</label>
-            <select id="langSelect" onchange="wechselSprache()">
-                <option value="de-DE" selected>🇩🇪 Deutsch</option>
-                <option value="en-US">🇬🇧 English</option>
-                <option value="hr-HR">🇭🇷 Hrvatski</option>
-            </select>
-        </div>
-        <div class="setup-item">
-            <label for="roomInput">🚪 Zimmernummer / Room:</label>
-            <input type="text" id="roomInput" value="204" placeholder="z.B. 204">
-        </div>
+    <!-- GROSSE SPRACH-BUTTONS (1 TIPP STATT KLEINEM DROPDOWN) -->
+    <div class="lang-bar">
+        <button class="lang-btn active" id="lang-de-DE" onclick="setzeSprache('de-DE')">🇩🇪 Deutsch</button>
+        <button class="lang-btn" id="lang-en-US" onclick="setzeSprache('en-US')">🇬🇧 English</button>
+        <button class="lang-btn" id="lang-hr-HR" onclick="setzeSprache('hr-HR')">🇭🇷 Hrvatski</button>
     </div>
 
-    <!-- SPRACH-ASSISTENT -->
+    <!-- SPRACH-ASSISTENT & WIEDERHOLUNG -->
     <div class="voice-panel">
         <button id="recordBtn" class="btn-voice" onclick="toggleRecording()">
             🎙 Hier tippen &amp; sprechen
         </button>
-        <div id="status" style="font-size: 16px; color: #475569; margin-top: 8px; font-weight: bold;">
-            Sagen Sie z. B.: „Wie ist das WLAN-Passwort?“ oder „Bitte frische Strandtücher bringen“
+        <div id="status" style="font-size: 17px; color: #475569; margin-top: 8px; font-weight: bold;">
+            Tippen Sie auf den roten Knopf oder wählen Sie unten Nummer 1 oder 2.
         </div>
 
         <div class="assistant-box">
-            <div id="answerText">Dobrodošli im Hotel Adriatik! Wie kann ich Ihnen helfen? Fragen Sie nach WLAN, Frühstück, Strand oder bestellen Sie direkt Service aufs Zimmer.</div>
-            <button class="repeat-btn" onclick="vorlesen()">🔊 Nochmal vorlesen</button>
+            <div id="answerText">Guten Tag im Hotel Adriatik! Bitte wählen Sie: Nummer 1 für Informationen (WLAN &amp; Frühstück), oder Nummer 2 für Zimmerservice &amp; Rezeption.</div>
+            <button class="repeat-btn" id="repeatBtn" onclick="vorlesen()">🔊 Nochmal vorlesen (Wiederholen)</button>
         </div>
     </div>
 
-    <!-- TOP HOTEL USE-CASES -->
-    <div class="card">
-        <h2>⚡ Häufige Wünsche (1x antippen oder sprechen)</h2>
-        <div class="usecase-grid">
-            <button class="uc-btn" onclick="frageSenden('Wie ist das WLAN Passwort und wann gibt es Frühstück?')">
-                <span class="uc-icon">📶</span>
-                <span class="uc-text">WLAN &amp; Frühstückszeiten</span>
-            </button>
-            <button class="uc-btn" onclick="direktAuftrag('Housekeeping', '2 frische Strandtücher aufs Zimmer bringen')">
-                <span class="uc-icon">🏖️</span>
-                <span class="uc-text">Frische Strandtücher</span>
-            </button>
-            <button class="uc-btn" onclick="direktAuftrag('Rezeption', 'Flughafen-Transfer nach Split Airport anfragen')">
-                <span class="uc-icon">🚕</span>
-                <span class="uc-text">Flughafen-Taxi Split</span>
-            </button>
-            <button class="uc-btn" onclick="direktAuftrag('Rezeption', 'Late Check-out bis 14:00 Uhr gewünscht')">
-                <span class="uc-icon">🧳</span>
-                <span class="uc-text">Late Check-out (14 Uhr)</span>
-            </button>
-            <button class="uc-btn" onclick="direktAuftrag('Technik', 'Klimaanlage im Zimmer bitte prüfen')">
-                <span class="uc-icon">❄️</span>
-                <span class="uc-text">Klimaanlage prüfen</span>
-            </button>
-            <button class="uc-btn" onclick="frageSenden('Welche Massage-Termine sind heute im Spa noch frei?')">
-                <span class="uc-icon">💆</span>
-                <span class="uc-text">Spa &amp; Massage-Zeiten</span>
-            </button>
+    <!-- SCHRITT 1: EINFACHE HAUPTAUSWAHL (NUMMER 1 ODER 2) -->
+    <div id="step1" class="step-card">
+        <div class="room-row">
+            <label for="roomInput" id="roomLabel">🚪 Ihre Zimmernummer:</label>
+            <input type="text" id="roomInput" value="204" inputmode="numeric">
         </div>
+
+        <h2 class="step-title" id="step1Title">Was möchten Sie tun?</h2>
+
+        <button class="choice-btn" onclick="geheZuSchritt(2)">
+            <span class="btn-left">
+                <span class="num-badge">1</span>
+                <span class="btn-label" id="btn1Text">Hotel-Infos (WLAN, Frühstück, Spa)</span>
+            </span>
+            <span>➔</span>
+        </button>
+
+        <button class="choice-btn" onclick="geheZuSchritt(3)">
+            <span class="btn-left">
+                <span class="num-badge">2</span>
+                <span class="btn-label" id="btn2Text">Service aufs Zimmer &amp; Taxi bestellen</span>
+            </span>
+            <span>➔</span>
+        </button>
     </div>
 
-    <!-- LIVE PERSONAL-BOARD -->
-    <div class="card">
-        <h2>📋 Live-Aufgaben für Hotel-Personal (<a href="/personal" style="color: var(--primary);">Vollbild</a>)</h2>
-        <p style="font-size: 15px; color: #475569; margin-top: 0;">
-            Alle Sprach- und App-Wünsche landen hier automatisch sortiert nach Abteilung:
-        </p>
-        <div id="staffBoard">Lade Aufgaben...</div>
+    <!-- SCHRITT 2: HOTEL-INFOS (NUMMERN 3 & 4) -->
+    <div id="step2" class="step-card hidden">
+        <h2 class="step-title" id="step2Title">Wählen Sie eine Information:</h2>
+
+        <button class="choice-btn" onclick="frageSenden('Wie ist das WLAN Passwort und wann gibt es Frühstück?')">
+            <span class="btn-left">
+                <span class="num-badge">3</span>
+                <span class="btn-label" id="btn3Text">📶 WLAN-Passwort &amp; Frühstückszeiten</span>
+            </span>
+        </button>
+
+        <button class="choice-btn" onclick="frageSenden('Welche Massage-Termine sind heute im Spa noch frei und wann öffnet der Pool?')">
+            <span class="btn-left">
+                <span class="num-badge">4</span>
+                <span class="btn-label" id="btn4Text">💆 Pool-Öffnungszeiten &amp; Spa-Termine</span>
+            </span>
+        </button>
+
+        <button class="nav-btn" id="backBtn1" onclick="geheZuSchritt(1)">⬅ Zurück zum Start</button>
     </div>
 
-    <!-- EINKLAPPBARE PROJEKT-ERKLÄRUNG -->
-    <details class="info-panel">
-        <summary>ℹ️ Warum diese KI-Lösung Hotels in Dalmatien massiv Personal spart</summary>
-        <ul style="margin-top: 10px; padding-left: 20px;">
-            <li><strong>70 % weniger Routine-Anrufe an der Rezeption:</strong> Fragen nach WLAN, Frühstück, Strandliegen oder Check-out beantwortet die KI sofort in Deutsch, Englisch oder Kroatisch.</li>
-            <li><strong>Keine Sprachbarrieren im Sommer:</strong> Internationale Gäste sprechen in ihrer Muttersprache – das Personal erhält den Auftrag sofort strukturiert mit Zimmernummer und Abteilung.</li>
-            <li><strong>Direktes Routing ohne Zettelwirtschaft:</strong> Handtuch-Wünsche gehen direkt ans <em>Housekeeping</em>, defekte Klimaanlagen an die <em>Technik</em> und Taxis an die <em>Rezeption</em>.</li>
+    <!-- SCHRITT 3: SERVICE BESTELLEN (NUMMERN 5, 6, 7, 8) -->
+    <div id="step3" class="step-card hidden">
+        <h2 class="step-title" id="step3Title">Was dürfen wir für Sie tun?</h2>
+
+        <button class="choice-btn" onclick="oeffneBestaetigung('Housekeeping', '2 frische Strandtücher aufs Zimmer bringen')">
+            <span class="btn-left">
+                <span class="num-badge">5</span>
+                <span class="btn-label" id="btn5Text">🏖️ Frische Strandtücher bringen</span>
+            </span>
+        </button>
+
+        <button class="choice-btn" onclick="oeffneBestaetigung('Rezeption', 'Flughafen-Transfer nach Split Airport (45 €) anfragen')">
+            <span class="btn-left">
+                <span class="num-badge">6</span>
+                <span class="btn-label" id="btn6Text">🚕 Flughafen-Taxi Split (45 €)</span>
+            </span>
+        </button>
+
+        <button class="choice-btn" onclick="oeffneBestaetigung('Rezeption', 'Late Check-out bis 14:00 Uhr (35 €) gewünscht')">
+            <span class="btn-left">
+                <span class="num-badge">7</span>
+                <span class="btn-label" id="btn7Text">🧳 Spätere Abreise bis 14 Uhr (35 €)</span>
+            </span>
+        </button>
+
+        <button class="choice-btn" onclick="oeffneBestaetigung('Technik', 'Klimaanlage im Zimmer bitte prüfen')">
+            <span class="btn-left">
+                <span class="num-badge">8</span>
+                <span class="btn-label" id="btn8Text">❄️ Klimaanlage im Zimmer prüfen</span>
+            </span>
+        </button>
+
+        <button class="nav-btn" id="backBtn2" onclick="geheZuSchritt(1)">⬅ Zurück zum Start</button>
+    </div>
+
+    <!-- SCHRITT 4: BESTÄTIGUNG NACH AUFTRAG -->
+    <div id="step4" class="step-card hidden" style="text-align: center;">
+        <h2 class="step-title" style="color: var(--accent-green);" id="step4Title">✅ Auftrag wurde gesendet!</h2>
+        <p id="bestaetigungsText" style="font-size: 21px; font-weight: bold;"></p>
+        <button class="choice-btn" style="justify-content: center; background: var(--primary); color: white;" onclick="geheZuSchritt(1)">
+            🔄 Zurück zum Hauptmenü
+        </button>
+    </div>
+
+    <!-- EINKLAPPBARER BEREICH FÜR PRÄSENTATION & HOTEL-PERSONAL -->
+    <details class="demo-panel">
+        <summary>🏨 Für Hotel-Personal &amp; Demo-Infos hier tippen</summary>
+        <a href="/personal" class="staff-link-btn">📋 Personal-Leitstand öffnen (/personal)</a>
+        <ul style="margin-top: 12px; padding-left: 20px;">
+            <li><strong>Seniorenfreundliches 1-2-Schritt-Menü:</strong> Keine überladenen Listen – klare Ziffern (1–8), extra große Tasten und automatische Sprachausgabe.</li>
+            <li><strong>Dreisprachig (DE / EN / HR):</strong> Gäste sprechen in ihrer Muttersprache; das Personal erhält den Auftrag strukturiert auf das Tablet.</li>
         </ul>
     </details>
 </div>
 
+<!-- DREISPRACHIGER BESTÄTIGUNGS-MODAL-DIALOG (JA / NEIN) -->
+<div id="confirmModal" class="modal-overlay hidden">
+    <div class="modal-box">
+        <h3 class="modal-title" id="modalTitle">Auftrag bestätigen</h3>
+        <div class="modal-body" id="modalBody"></div>
+        <div class="modal-actions">
+            <button class="btn-modal-yes" id="modalYesBtn" onclick="bestaetigeAuftrag()">✔ Ja, senden</button>
+            <button class="btn-modal-no" id="modalNoBtn" onclick="schliesseModal()">✖ Nein</button>
+        </div>
+    </div>
+</div>
+
 <script>
-    let letzterText = "Dobrodošli im Hotel Adriatik! Wie kann ich Ihnen helfen?";
+    let aktuelleSprache = "de-DE";
+    let letzterText = "";
     let isRecording = false;
     let audioContext, mediaStream, processor, audioChunks = [];
+    let geplanterAuftrag = { zimmer: "", abteilung: "", anliegen: "" };
 
-    window.onload = async () => {
-        await ladeAufgaben();
+    const TEXTE = {
+        "de-DE": {
+            subtitle: "Ihr persönlicher Sprach-Assistent",
+            recBtn: "🎙 Hier tippen & sprechen",
+            recStop: "⏹ Fertig gesprochen (Hier tippen)",
+            statusReady: "Tippen Sie auf den roten Knopf oder wählen Sie unten eine Nummer.",
+            statusListen: "🔴 Ich höre zu... Sagen Sie eine Nummer oder Ihren Wunsch.",
+            repeat: "🔊 Nochmal vorlesen (Wiederholen)",
+            roomLabel: "🚪 Ihre Zimmernummer:",
+            step1Title: "Was möchten Sie tun?",
+            btn1: "Hotel-Infos (WLAN, Frühstück, Spa)",
+            btn2: "Service aufs Zimmer & Taxi bestellen",
+            step2Title: "Wählen Sie eine Information:",
+            btn3: "📶 WLAN-Passwort & Frühstückszeiten",
+            btn4: "💆 Pool-Öffnungszeiten & Spa-Termine",
+            step3Title: "Was dürfen wir für Sie tun?",
+            btn5: "🏖️ Frische Strandtücher bringen",
+            btn6: "🚕 Flughafen-Taxi Split (45 €)",
+            btn7: "🧳 Spätere Abreise bis 14 Uhr (35 €)",
+            btn8: "❄️ Klimaanlage im Zimmer prüfen",
+            back: "⬅ Zurück zum Start",
+            step4Title: "✅ Auftrag wurde gesendet!",
+            welcomeVoice: "Guten Tag im Hotel Adriatik! Bitte wählen Sie: Nummer 1 für Hotel-Informationen, oder Nummer 2 für Zimmerservice und Taxi.",
+            step2Voice: "Bitte wählen Sie: Nummer 3 für WLAN und Frühstück, oder Nummer 4 für Pool und Spa.",
+            step3Voice: "Bitte wählen Sie: Nummer 5 für Strandtücher, Nummer 6 für Flughafen-Taxi, Nummer 7 für spätere Abreise, oder Nummer 8 für die Klimaanlage.",
+            modalTitle: "Möchten Sie das wirklich bestellen?",
+            modalBody: (z, abt, txt) => `Soll folgender Auftrag für <strong>Zimmer ${z}</strong> an <strong>${abt}</strong> gesendet werden?<br><br><em>„${txt}“</em>`,
+            modalYes: "✔ Ja, senden",
+            modalNo: "✖ Nein",
+            missingRoom: "Bitte geben Sie oben zuerst Ihre Zimmernummer ein."
+        },
+        "en-US": {
+            subtitle: "Your Personal Voice Concierge",
+            recBtn: "🎙 Tap here & speak",
+            recStop: "⏹ Done speaking (Tap here)",
+            statusReady: "Tap the red button or choose a number below.",
+            statusListen: "🔴 Listening... Say a number or your request.",
+            repeat: "🔊 Read aloud again (Repeat)",
+            roomLabel: "🚪 Your Room Number:",
+            step1Title: "How can we help you?",
+            btn1: "Hotel Info (Wi-Fi, Breakfast, Spa)",
+            btn2: "Room Service & Airport Taxi",
+            step2Title: "Choose an information topic:",
+            btn3: "📶 Wi-Fi Password & Breakfast Hours",
+            btn4: "💆 Pool Hours & Spa Appointments",
+            step3Title: "What can we do for you?",
+            btn5: "🏖️ Bring fresh beach towels",
+            btn6: "🚕 Split Airport Taxi (45 €)",
+            btn7: "🧳 Late Check-out until 2 PM (35 €)",
+            btn8: "❄️ Check air conditioning in room",
+            back: "⬅ Back to Start",
+            step4Title: "✅ Request has been sent!",
+            welcomeVoice: "Welcome to Hotel Adriatik! Please choose: Number 1 for Hotel Information, or Number 2 for Room Service and Taxi.",
+            step2Voice: "Please choose: Number 3 for Wi-Fi and breakfast, or Number 4 for pool and spa.",
+            step3Voice: "Please choose: Number 5 for beach towels, Number 6 for airport taxi, Number 7 for late check-out, or Number 8 for air conditioning.",
+            modalTitle: "Do you want to send this request?",
+            modalBody: (z, abt, txt) => `Send this request for <strong>Room ${z}</strong> to <strong>${abt}</strong>?<br><br><em>“${txt}”</em>`,
+            modalYes: "✔ Yes, send",
+            modalNo: "✖ No",
+            missingRoom: "Please enter your room number at the top first."
+        },
+        "hr-HR": {
+            subtitle: "Vaš osobni glasovni asistent",
+            recBtn: "🎙 Dodirnite ovdje i govorite",
+            recStop: "⏹ Završeno (Dodirnite ovdje)",
+            statusReady: "Dodirnite crveni gumb ili odaberite broj ispod.",
+            statusListen: "🔴 Slušam... Recite broj ili Vašu želju.",
+            repeat: "🔊 Ponovi glasovnu poruku",
+            roomLabel: "🚪 Broj Vaše sobe:",
+            step1Title: "Kako Vam možemo pomoći?",
+            btn1: "Informacije (Wi-Fi, Doručak, Spa)",
+            btn2: "Posluga u sobu i Taksi",
+            step2Title: "Odaberite informaciju:",
+            btn3: "📶 Lozinka za Wi-Fi i vrijeme doručka",
+            btn4: "💆 Radno vrijeme bazena i masaže",
+            step3Title: "Što možemo učiniti za Vas?",
+            btn5: "🏖️ Donijeti svježe ručnike za plažu",
+            btn6: "🚕 Taksi do zračne luke Split (45 €)",
+            btn7: "🧳 Kasnija odjava do 14 sati (35 €)",
+            btn8: "❄️ Provjeriti klima uređaj u sobi",
+            back: "⬅ Povratak na početak",
+            step4Title: "✅ Zahtjev je poslan!",
+            welcomeVoice: "Dobrodošli u Hotel Adriatik! Odaberite: Broj 1 za informacije o hotelu, ili Broj 2 za poslugu u sobu i taksi.",
+            step2Voice: "Odaberite: Broj 3 za Wi-Fi i doručak, ili Broj 4 za bazen i masažu.",
+            step3Voice: "Odaberite: Broj 5 za ručnike, Broj 6 za taksi, Broj 7 za kasniju odjavu, ili Broj 8 za klima uređaj.",
+            modalTitle: "Želite li poslati ovaj zahtjev?",
+            modalBody: (z, abt, txt) => `Poslati sljedeći zahtjev za <strong>Sobu ${z}</strong> odjelu <strong>${abt}</strong>?<br><br><em>„${txt}“</em>`,
+            modalYes: "✔ Da, pošalji",
+            modalNo: "✖ Ne",
+            missingRoom: "Molimo prvo upišite broj sobe na vrhu."
+        }
     };
 
-    function wechselSprache() {
-        const lang = document.getElementById("langSelect").value;
-        const begruessung = {
-            "de-DE": "Guten Tag! Wie kann ich Ihnen helfen?",
-            "en-US": "Welcome to Hotel Adriatik! How can I assist you today?",
-            "hr-HR": "Dobrodošli u Hotel Adriatik! Kako Vam mogu pomoći?"
-        };
-        spreche(begruessung[lang]);
+    window.onload = () => {
+        letzterText = TEXTE["de-DE"].welcomeVoice;
+    };
+
+    function setzeSprache(lang) {
+        aktuelleSprache = lang;
+        document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById(`lang-${lang}`).classList.add('active');
+
+        const t = TEXTE[lang];
+        document.getElementById("headerSubtitle").innerText = t.subtitle;
+        document.getElementById("recordBtn").innerText = t.recBtn;
+        document.getElementById("status").innerText = t.statusReady;
+        document.getElementById("repeatBtn").innerText = t.repeat;
+        document.getElementById("roomLabel").innerText = t.roomLabel;
+        document.getElementById("step1Title").innerText = t.step1Title;
+        document.getElementById("btn1Text").innerText = t.btn1;
+        document.getElementById("btn2Text").innerText = t.btn2;
+        document.getElementById("step2Title").innerText = t.step2Title;
+        document.getElementById("btn3Text").innerText = t.btn3;
+        document.getElementById("btn4Text").innerText = t.btn4;
+        document.getElementById("step3Title").innerText = t.step3Title;
+        document.getElementById("btn5Text").innerText = t.btn5;
+        document.getElementById("btn6Text").innerText = t.btn6;
+        document.getElementById("btn7Text").innerText = t.btn7;
+        document.getElementById("btn8Text").innerText = t.btn8;
+        document.getElementById("backBtn1").innerText = t.back;
+        document.getElementById("backBtn2").innerText = t.back;
+        document.getElementById("step4Title").innerText = t.step4Title;
+
+        geheZuSchritt(1);
     }
 
-    async function ladeAufgaben() {
-        const res = await fetch('/daten');
-        const daten = await res.json();
-        const board = document.getElementById("staffBoard");
+    function geheZuSchritt(schritt) {
+        document.getElementById("step1").classList.toggle("hidden", schritt !== 1);
+        document.getElementById("step2").classList.toggle("hidden", schritt !== 2);
+        document.getElementById("step3").classList.toggle("hidden", schritt !== 3);
+        document.getElementById("step4").classList.toggle("hidden", schritt !== 4);
 
-        if (!daten.offene_aufgaben || daten.offene_aufgaben.length === 0) {
-            board.innerHTML = "<p>Keine offenen Aufgaben.</p>";
-            return;
-        }
-
-        board.innerHTML = [...daten.offene_aufgaben].reverse().map(a => `
-            <div class="staff-item" style="opacity: ${a.status === 'Erledigt' ? '0.55' : '1'};">
-                <div class="staff-info">
-                    <span class="dept-badge">${a.abteilung}</span>
-                    <strong>Zimmer ${a.zimmer}</strong> (${a.zeit} Uhr):<br>
-                    <span>${a.anliegen}</span>
-                </div>
-                ${a.status === 'Offen' 
-                    ? `<button class="done-btn" onclick="markiereErledigt(${a.id})">✔ Erledigt</button>`
-                    : `<span style="color:#15803d; font-weight:bold;">✅ Erledigt</span>`
-                }
-            </div>
-        `).join('');
+        const t = TEXTE[aktuelleSprache];
+        if (schritt === 1) spreche(t.welcomeVoice);
+        if (schritt === 2) spreche(t.step2Voice);
+        if (schritt === 3) spreche(t.step3Voice);
     }
 
-    async function markiereErledigt(id) {
-        await fetch(`/erledigt/${id}`, { method: 'POST' });
-        await ladeAufgaben();
-    }
-
-    async function frageSenden(frage) {
-        const zimmer = document.getElementById("roomInput").value;
-        const sprache = document.getElementById("langSelect").value;
-        document.getElementById("status").innerText = "KI-Concierge antwortet...";
-
-        const res = await fetch('/ask-text', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ frage, zimmer, sprache })
-        });
-        const data = await res.json();
-        spreche(data.answer);
-        document.getElementById("status").innerText = "Bereit für Ihre nächste Frage";
-        if (data.auftrag_gespeichert) await ladeAufgaben();
-    }
-
-    async function direktAuftrag(abteilung, anliegen) {
+    function oeffneBestaetigung(abteilung, anliegen) {
+        const t = TEXTE[aktuelleSprache];
         const zimmer = document.getElementById("roomInput").value.trim();
+
         if (!zimmer) {
-            alert("Bitte geben Sie oben Ihre Zimmernummer ein.");
+            alert(t.missingRoom);
+            document.getElementById("roomInput").focus();
             return;
         }
+
+        geplanterAuftrag = { zimmer, abteilung, anliegen };
+        document.getElementById("modalTitle").innerText = t.modalTitle;
+        document.getElementById("modalBody").innerHTML = t.modalBody(zimmer, abteilung, anliegen);
+        document.getElementById("modalYesBtn").innerText = t.modalYes;
+        document.getElementById("modalNoBtn").innerText = t.modalNo;
+
+        document.getElementById("confirmModal").classList.remove("hidden");
+    }
+
+    function schliesseModal() {
+        document.getElementById("confirmModal").classList.add("hidden");
+    }
+
+    async function bestaetigeAuftrag() {
+        schliesseModal();
+        const { zimmer, abteilung, anliegen } = geplanterAuftrag;
         const res = await fetch('/auftrag', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ zimmer, abteilung, anliegen })
         });
         const data = await res.json();
+        document.getElementById("bestaetigungsText").innerText = data.answer;
+        geheZuSchritt(4);
         spreche(data.answer);
-        await ladeAufgaben();
+    }
+
+    async function frageSenden(frage) {
+        const zimmer = document.getElementById("roomInput").value;
+        document.getElementById("status").innerText = "⏳ ...";
+
+        const res = await fetch('/ask-text', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ frage, zimmer, sprache: aktuelleSprache })
+        });
+        const data = await res.json();
+        document.getElementById("status").innerText = TEXTE[aktuelleSprache].statusReady;
+        spreche(data.answer);
     }
 
     function spreche(text) {
@@ -563,8 +788,8 @@
     function vorlesen() {
         window.speechSynthesis.cancel();
         const utterance = new SpeechSynthesisUtterance(letzterText);
-        utterance.lang = document.getElementById("langSelect").value;
-        utterance.rate = 0.95;
+        utterance.lang = aktuelleSprache;
+        utterance.rate = 0.90; // Ruhiges, deutliches Sprechtempo für ältere Gäste
         window.speechSynthesis.speak(utterance);
     }
 
@@ -572,7 +797,7 @@
         const btn = document.getElementById("recordBtn");
         const status = document.getElementById("status");
         const zimmer = document.getElementById("roomInput").value;
-        const sprache = document.getElementById("langSelect").value;
+        const t = TEXTE[aktuelleSprache];
 
         if (!isRecording) {
             window.speechSynthesis.cancel();
@@ -592,16 +817,16 @@
 
                 isRecording = true;
                 btn.classList.add("recording");
-                btn.innerHTML = "⏹ Fertig gesprochen (Hier tippen)";
-                status.innerText = "🔴 Ich höre zu...";
+                btn.innerText = t.recStop;
+                status.innerText = t.statusListen;
             } catch (err) {
                 alert("Bitte erlauben Sie den Zugriff auf das Mikrofon.");
             }
         } else {
             isRecording = false;
             btn.classList.remove("recording");
-            btn.innerHTML = "🎙 Hier tippen & sprechen";
-            status.innerText = "Verarbeite Anfrage...";
+            btn.innerText = t.recBtn;
+            status.innerText = "⏳ ...";
 
             processor.disconnect();
             mediaStream.getTracks().forEach(track => track.stop());
@@ -610,14 +835,66 @@
             const formData = new FormData();
             formData.append("file", wavBlob, "aufnahme.wav");
 
-            const res = await fetch(`/transcribe?zimmer=${encodeURIComponent(zimmer)}&sprache=${encodeURIComponent(sprache)}`, {
+            const res = await fetch(`/transcribe?zimmer=${encodeURIComponent(zimmer)}&sprache=${encodeURIComponent(aktuelleSprache)}`, {
                 method: 'POST',
                 body: formData
             });
             const data = await res.json();
-            status.innerText = data.text ? `Verstanden: „${data.text}“` : "Bereit";
-            spreche(data.answer);
-            if (data.auftrag_gespeichert) await ladeAufgaben();
+            verarbeiteSprachAntwort(data);
+        }
+    }
+
+    function verarbeiteSprachAntwort(data) {
+        const gesagt = (data.text || "").toLowerCase();
+        document.getElementById("status").innerText = gesagt ? `„${data.text}“` : TEXTE[aktuelleSprache].statusReady;
+
+        // Direkte Nummern-Erkennung (1 bis 8) & Wiederholung wie am Telefon
+        if (gesagt.includes("wiederholen") || gesagt.includes("nochmal") || gesagt.includes("repeat") || gesagt.includes("ponovi")) {
+            vorlesen();
+            return;
+        }
+        if (gesagt.includes("zurück") || gesagt.includes("start") || gesagt.includes("back") || gesagt.includes("početak")) {
+            geheZuSchritt(1);
+            return;
+        }
+        if (gesagt.includes("1") || gesagt.includes("eins") || gesagt.includes("one") || gesagt.includes("jedan")) {
+            geheZuSchritt(2);
+            return;
+        }
+        if (gesagt.includes("2") || gesagt.includes("zwei") || gesagt.includes("two") || gesagt.includes("dva")) {
+            geheZuSchritt(3);
+            return;
+        }
+        if (gesagt.includes("3") || gesagt.includes("drei") || gesagt.includes("three") || gesagt.includes("tri")) {
+            frageSenden('Wie ist das WLAN Passwort und wann gibt es Frühstück?');
+            return;
+        }
+        if (gesagt.includes("4") || gesagt.includes("vier") || gesagt.includes("four") || gesagt.includes("četiri")) {
+            frageSenden('Welche Massage-Termine sind heute im Spa noch frei und wann öffnet der Pool?');
+            return;
+        }
+        if (gesagt.includes("5") || gesagt.includes("fünf") || gesagt.includes("five") || gesagt.includes("pet")) {
+            oeffneBestaetigung('Housekeeping', '2 frische Strandtücher aufs Zimmer bringen');
+            return;
+        }
+        if (gesagt.includes("6") || gesagt.includes("sechs") || gesagt.includes("six") || gesagt.includes("šest")) {
+            oeffneBestaetigung('Rezeption', 'Flughafen-Transfer nach Split Airport (45 €) anfragen');
+            return;
+        }
+        if (gesagt.includes("7") || gesagt.includes("sieben") || gesagt.includes("seven") || gesagt.includes("sedam")) {
+            oeffneBestaetigung('Rezeption', 'Late Check-out bis 14:00 Uhr (35 €) gewünscht');
+            return;
+        }
+        if (gesagt.includes("8") || gesagt.includes("acht") || gesagt.includes("eight") || gesagt.includes("osam")) {
+            oeffneBestaetigung('Technik', 'Klimaanlage im Zimmer bitte prüfen');
+            return;
+        }
+
+        // Freie Sprache über Gemini KI
+        spreche(data.answer);
+        if (data.auftrag_gespeichert) {
+            document.getElementById("bestaetigungsText").innerText = data.answer;
+            geheZuSchritt(4);
         }
     }
 
