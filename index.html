@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Adriatik Dalmatia – KI-Voice-Concierge | Ivica Anic</title>
+    <style>
+        :root {
+            --primary: #0369a1;
+            --primary-dark: #0c4a6e;
+            --primary-light: #e0f2fe;
+            --accent-red: #dc2626;
+            --accent-green: #15803d;
+            --bg: #f0f9ff;
+            --card-bg: #ffffff;
+            --text: #0f172a;
+            --border: #bae6fd;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 12px;
+            font-size: 19px;
+            line-height: 1.45;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 740px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        /* Persönliche Visitenkarte */
+        .profile-banner {
+            background: #0f172a;
+            color: white;
+            padding: 14px 16px;
+            border-radius: 16px;
+            margin-bottom: 14px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+        }
+
+        .profile-top-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .profile-name {
+            margin: 0;
+            font-size: 19px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .profile-contacts {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+        }
+
+        .profile-contacts a {
+            color: #38bdf8;
+            text-decoration: none;
+            font-weight: 500;
+            word-break: break-all;
+        }
+
+        .badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .badge {
+            background: #1e293b;
+            border: 1px solid #334155;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12.5px;
+            color: #e2e8f0;
+        }
+
+        /* Hotel Header */
+        header {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            color: white;
+            padding: 16px;
+            border-radius: 16px;
+            text-align: center;
+            margin-bottom: 14px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: clamp(20px, 5.2vw, 27px);
+            overflow-wrap: break-word;
+        }
+
+        header p {
+            margin: 6px 0 0 0;
+            font-size: clamp(14px, 3.8vw, 16px);
+            opacity: 0.92;
+        }
+
+        .header-nav {
+            margin-top: 12px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .staff-link-btn {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.18);
+            color: white;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            font-size: 15px;
+            font-weight: bold;
+        }
+
+        /* Sprach- & Zimmer-Leiste */
+        .setup-bar {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            background: var(--card-bg);
+            border: 2px solid var(--border);
+            padding: 14px;
+            border-radius: 14px;
+            margin-bottom: 14px;
+        }
+
+        @media (min-width: 520px) {
+            .setup-bar {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .setup-item label {
+            display: block;
+            font-size: 15px;
+            font-weight: bold;
+            color: var(--primary-dark);
+            margin-bottom: 4px;
+        }
+
+        .setup-item select, .setup-item input {
+            width: 100%;
+            height: 48px;
+            font-size: 18px;
+            padding: 6px 12px;
+            border-radius: 10px;
+            border: 2px solid #7dd3fc;
+            font-weight: bold;
+            background: white;
+            color: var(--text);
+        }
+
+        /* Voice Panel */
+        .voice-panel {
+            background: var(--card-bg);
+            border: 3px solid var(--primary);
+            border-radius: 16px;
+            padding: 14px;
+            margin-bottom: 14px;
+            text-align: center;
+        }
+
+        .btn-voice {
+            width: 100%;
+            min-height: 74px;
+            padding: 12px;
+            font-size: clamp(19px, 5vw, 24px);
+            font-weight: bold;
+            border: none;
+            border-radius: 14px;
+            cursor: pointer;
+            background-color: var(--accent-red);
+            color: white;
+            box-shadow: 0 4px 10px rgba(220, 38, 38, 0.3);
+        }
+
+        .btn-voice.recording {
+            background-color: #111827;
+            animation: pulse 1.4s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+
+        .assistant-box {
+            background: var(--primary-light);
+            border-left: 6px solid var(--primary);
+            padding: 12px 14px;
+            border-radius: 10px;
+            margin-top: 12px;
+            text-align: left;
+            font-size: clamp(17px, 4.4vw, 21px);
+            font-weight: 500;
+            overflow-wrap: break-word;
+            word-wrap: break-word;
+        }
+
+        .repeat-btn {
+            width: 100%;
+            min-height: 52px;
+            margin-top: 10px;
+            font-size: clamp(16px, 4.2vw, 18px);
+            font-weight: bold;
+            background: #ffffff;
+            color: var(--primary-dark);
+            border: 2px solid var(--primary);
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        /* Use-Case Kacheln */
+        .card {
+            background: var(--card-bg);
+            border: 2px solid var(--border);
+            border-radius: 16px;
+            padding: 14px;
+            margin-bottom: 14px;
+        }
+
+        .card h2 {
+            margin: 0 0 12px 0;
+            font-size: clamp(18px, 4.8vw, 21px);
+            color: var(--primary-dark);
+        }
+
+        .usecase-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+
+        @media (min-width: 540px) {
+            .usecase-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .uc-btn {
+            width: 100%;
+            min-height: 64px;
+            padding: 12px 14px;
+            font-size: clamp(16px, 4.2vw, 18px);
+            font-weight: bold;
+            background: #ffffff;
+            color: var(--text);
+            border: 2px solid var(--primary);
+            border-radius: 12px;
+            cursor: pointer;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .uc-btn:active {
+            background: var(--primary-light);
+        }
+
+        .uc-icon {
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        .uc-text {
+            flex: 1;
+            min-width: 0;
+            overflow-wrap: break-word;
+        }
+
+        /* Personal-Live-Board */
+        .staff-item {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding: 12px 0;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 16px;
+        }
+
+        @media (min-width: 540px) {
+            .staff-item {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+            }
+        }
+
+        .staff-info {
+            flex: 1;
+            min-width: 0;
+            overflow-wrap: break-word;
+        }
+
+        .dept-badge {
+            display: inline-block;
+            background: #0369a1;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: bold;
+            margin-right: 6px;
+        }
+
+        .done-btn {
+            width: 100%;
+            background: #15803d;
+            color: white;
+            border: none;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        @media (min-width: 540px) {
+            .done-btn {
+                width: auto;
+                flex-shrink: 0;
+            }
+        }
+
+        details.info-panel {
+            margin-top: 12px;
+            background: #ffffff;
+            padding: 14px;
+            border-radius: 14px;
+            border: 2px solid #cbd5e1;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+
+        details.info-panel summary {
+            cursor: pointer;
+            font-weight: bold;
+            color: var(--primary-dark);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- PERSÖNLICHE VISITENKARTE -->
+    <div class="profile-banner">
+        <div class="profile-top-row">
+            <div class="profile-name">👤 Ivica Anic</div>
+            <div class="profile-contacts">
+                <span>📱 <a href="tel:+4915235862002">+49 152 35862002</a></span>
+                <span>•</span>
+                <span>📧 <a href="mailto:delfa.anic@gmail.com">delfa.anic@gmail.com</a></span>
+            </div>
+        </div>
+        <div class="badges">
+            <span class="badge">25 Jahre Praxiserfahrung als Software-Ingenieur</span>
+            <span class="badge">3 Jahre Erfahrung als KI-Entwickler</span>
+        </div>
+    </div>
+
+    <!-- HOTEL HEADER -->
+    <header>
+        <h1>🌊 Hotel Adriatik Dalmatia – KI-Concierge</h1>
+        <p>24/7 Sprach-Assistent für Hotelgäste (Deutsch • English • Hrvatski)</p>
+        <div class="header-nav">
+            <a href="/personal" class="staff-link-btn">🏨 Personal-Leitstand öffnen (/personal)</a>
+        </div>
+    </header>
+
+    <!-- SPRACHE & ZIMMERNUMMER -->
+    <div class="setup-bar">
+        <div class="setup-item">
+            <label for="langSelect">🌍 Sprache / Language / Jezik:</label>
+            <select id="langSelect" onchange="wechselSprache()">
+                <option value="de-DE" selected>🇩🇪 Deutsch</option>
+                <option value="en-US">🇬🇧 English</option>
+                <option value="hr-HR">🇭🇷 Hrvatski</option>
+            </select>
+        </div>
+        <div class="setup-item">
+            <label for="roomInput">🚪 Zimmernummer / Room:</label>
+            <input type="text" id="roomInput" value="204" placeholder="z.B. 204">
+        </div>
+    </div>
+
+    <!-- SPRACH-ASSISTENT -->
+    <div class="voice-panel">
+        <button id="recordBtn" class="btn-voice" onclick="toggleRecording()">
+            🎙 Hier tippen &amp; sprechen
+        </button>
+        <div id="status" style="font-size: 16px; color: #475569; margin-top: 8px; font-weight: bold;">
+            Sagen Sie z. B.: „Wie ist das WLAN-Passwort?“ oder „Bitte frische Strandtücher bringen“
+        </div>
+
+        <div class="assistant-box">
+            <div id="answerText">Dobrodošli im Hotel Adriatik! Wie kann ich Ihnen helfen? Fragen Sie nach WLAN, Frühstück, Strand oder bestellen Sie direkt Service aufs Zimmer.</div>
+            <button class="repeat-btn" onclick="vorlesen()">🔊 Nochmal vorlesen</button>
+        </div>
+    </div>
+
+    <!-- TOP HOTEL USE-CASES -->
+    <div class="card">
+        <h2>⚡ Häufige Wünsche (1x antippen oder sprechen)</h2>
+        <div class="usecase-grid">
+            <button class="uc-btn" onclick="frageSenden('Wie ist das WLAN Passwort und wann gibt es Frühstück?')">
+                <span class="uc-icon">📶</span>
+                <span class="uc-text">WLAN &amp; Frühstückszeiten</span>
+            </button>
+            <button class="uc-btn" onclick="direktAuftrag('Housekeeping', '2 frische Strandtücher aufs Zimmer bringen')">
+                <span class="uc-icon">🏖️</span>
+                <span class="uc-text">Frische Strandtücher</span>
+            </button>
+            <button class="uc-btn" onclick="direktAuftrag('Rezeption', 'Flughafen-Transfer nach Split Airport anfragen')">
+                <span class="uc-icon">🚕</span>
+                <span class="uc-text">Flughafen-Taxi Split</span>
+            </button>
+            <button class="uc-btn" onclick="direktAuftrag('Rezeption', 'Late Check-out bis 14:00 Uhr gewünscht')">
+                <span class="uc-icon">🧳</span>
+                <span class="uc-text">Late Check-out (14 Uhr)</span>
+            </button>
+            <button class="uc-btn" onclick="direktAuftrag('Technik', 'Klimaanlage im Zimmer bitte prüfen')">
+                <span class="uc-icon">❄️</span>
+                <span class="uc-text">Klimaanlage prüfen</span>
+            </button>
+            <button class="uc-btn" onclick="frageSenden('Welche Massage-Termine sind heute im Spa noch frei?')">
+                <span class="uc-icon">💆</span>
+                <span class="uc-text">Spa &amp; Massage-Zeiten</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- LIVE PERSONAL-BOARD -->
+    <div class="card">
+        <h2>📋 Live-Aufgaben für Hotel-Personal (<a href="/personal" style="color: var(--primary);">Vollbild</a>)</h2>
+        <p style="font-size: 15px; color: #475569; margin-top: 0;">
+            Alle Sprach- und App-Wünsche landen hier automatisch sortiert nach Abteilung:
+        </p>
+        <div id="staffBoard">Lade Aufgaben...</div>
+    </div>
+
+    <!-- EINKLAPPBARE PROJEKT-ERKLÄRUNG -->
+    <details class="info-panel">
+        <summary>ℹ️ Warum diese KI-Lösung Hotels in Dalmatien massiv Personal spart</summary>
+        <ul style="margin-top: 10px; padding-left: 20px;">
+            <li><strong>70 % weniger Routine-Anrufe an der Rezeption:</strong> Fragen nach WLAN, Frühstück, Strandliegen oder Check-out beantwortet die KI sofort in Deutsch, Englisch oder Kroatisch.</li>
+            <li><strong>Keine Sprachbarrieren im Sommer:</strong> Internationale Gäste sprechen in ihrer Muttersprache – das Personal erhält den Auftrag sofort strukturiert mit Zimmernummer und Abteilung.</li>
+            <li><strong>Direktes Routing ohne Zettelwirtschaft:</strong> Handtuch-Wünsche gehen direkt ans <em>Housekeeping</em>, defekte Klimaanlagen an die <em>Technik</em> und Taxis an die <em>Rezeption</em>.</li>
+        </ul>
+    </details>
+</div>
+
+<script>
+    let letzterText = "Dobrodošli im Hotel Adriatik! Wie kann ich Ihnen helfen?";
+    let isRecording = false;
+    let audioContext, mediaStream, processor, audioChunks = [];
+
+    window.onload = async () => {
+        await ladeAufgaben();
+    };
+
+    function wechselSprache() {
+        const lang = document.getElementById("langSelect").value;
+        const begruessung = {
+            "de-DE": "Guten Tag! Wie kann ich Ihnen helfen?",
+            "en-US": "Welcome to Hotel Adriatik! How can I assist you today?",
+            "hr-HR": "Dobrodošli u Hotel Adriatik! Kako Vam mogu pomoći?"
+        };
+        spreche(begruessung[lang]);
+    }
+
+    async function ladeAufgaben() {
+        const res = await fetch('/daten');
+        const daten = await res.json();
+        const board = document.getElementById("staffBoard");
+
+        if (!daten.offene_aufgaben || daten.offene_aufgaben.length === 0) {
+            board.innerHTML = "<p>Keine offenen Aufgaben.</p>";
+            return;
+        }
+
+        board.innerHTML = [...daten.offene_aufgaben].reverse().map(a => `
+            <div class="staff-item" style="opacity: ${a.status === 'Erledigt' ? '0.55' : '1'};">
+                <div class="staff-info">
+                    <span class="dept-badge">${a.abteilung}</span>
+                    <strong>Zimmer ${a.zimmer}</strong> (${a.zeit} Uhr):<br>
+                    <span>${a.anliegen}</span>
+                </div>
+                ${a.status === 'Offen' 
+                    ? `<button class="done-btn" onclick="markiereErledigt(${a.id})">✔ Erledigt</button>`
+                    : `<span style="color:#15803d; font-weight:bold;">✅ Erledigt</span>`
+                }
+            </div>
+        `).join('');
+    }
+
+    async function markiereErledigt(id) {
+        await fetch(`/erledigt/${id}`, { method: 'POST' });
+        await ladeAufgaben();
+    }
+
+    async function frageSenden(frage) {
+        const zimmer = document.getElementById("roomInput").value;
+        const sprache = document.getElementById("langSelect").value;
+        document.getElementById("status").innerText = "KI-Concierge antwortet...";
+
+        const res = await fetch('/ask-text', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ frage, zimmer, sprache })
+        });
+        const data = await res.json();
+        spreche(data.answer);
+        document.getElementById("status").innerText = "Bereit für Ihre nächste Frage";
+        if (data.auftrag_gespeichert) await ladeAufgaben();
+    }
+
+    async function direktAuftrag(abteilung, anliegen) {
+        const zimmer = document.getElementById("roomInput").value.trim();
+        if (!zimmer) {
+            alert("Bitte geben Sie oben Ihre Zimmernummer ein.");
+            return;
+        }
+        const res = await fetch('/auftrag', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ zimmer, abteilung, anliegen })
+        });
+        const data = await res.json();
+        spreche(data.answer);
+        await ladeAufgaben();
+    }
+
+    function spreche(text) {
+        letzterText = text;
+        document.getElementById("answerText").innerText = text;
+        vorlesen();
+    }
+
+    function vorlesen() {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(letzterText);
+        utterance.lang = document.getElementById("langSelect").value;
+        utterance.rate = 0.95;
+        window.speechSynthesis.speak(utterance);
+    }
+
+    async function toggleRecording() {
+        const btn = document.getElementById("recordBtn");
+        const status = document.getElementById("status");
+        const zimmer = document.getElementById("roomInput").value;
+        const sprache = document.getElementById("langSelect").value;
+
+        if (!isRecording) {
+            window.speechSynthesis.cancel();
+            try {
+                mediaStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                audioContext = new (window.AudioContext || window.webkitAudioContext)({ sampleRate: 16000 });
+                const source = audioContext.createMediaStreamSource(mediaStream);
+                processor = audioContext.createScriptProcessor(4096, 1, 1);
+
+                audioChunks = [];
+                processor.onaudioprocess = (e) => {
+                    audioChunks.push(new Float32Array(e.inputBuffer.getChannelData(0)));
+                };
+
+                source.connect(processor);
+                processor.connect(audioContext.destination);
+
+                isRecording = true;
+                btn.classList.add("recording");
+                btn.innerHTML = "⏹ Fertig gesprochen (Hier tippen)";
+                status.innerText = "🔴 Ich höre zu...";
+            } catch (err) {
+                alert("Bitte erlauben Sie den Zugriff auf das Mikrofon.");
+            }
+        } else {
+            isRecording = false;
+            btn.classList.remove("recording");
+            btn.innerHTML = "🎙 Hier tippen & sprechen";
+            status.innerText = "Verarbeite Anfrage...";
+
+            processor.disconnect();
+            mediaStream.getTracks().forEach(track => track.stop());
+
+            const wavBlob = encodeWAV(audioChunks, 16000);
+            const formData = new FormData();
+            formData.append("file", wavBlob, "aufnahme.wav");
+
+            const res = await fetch(`/transcribe?zimmer=${encodeURIComponent(zimmer)}&sprache=${encodeURIComponent(sprache)}`, {
+                method: 'POST',
+                body: formData
+            });
+            const data = await res.json();
+            status.innerText = data.text ? `Verstanden: „${data.text}“` : "Bereit";
+            spreche(data.answer);
+            if (data.auftrag_gespeichert) await ladeAufgaben();
+        }
+    }
+
+    function encodeWAV(chunks, sampleRate) {
+        let totalLength = chunks.reduce((acc, chunk) => acc + chunk.length, 0);
+        let samples = new Float32Array(totalLength);
+        let offset = 0;
+        for (let chunk of chunks) {
+            samples.set(chunk, offset);
+            offset += chunk.length;
+        }
+        let buffer = new ArrayBuffer(44 + samples.length * 2);
+        let view = new DataView(buffer);
+        const writeString = (view, offset, string) => {
+            for (let i = 0; i < string.length; i++) view.setUint8(offset + i, string.charCodeAt(i));
+        };
+        writeString(view, 0, 'RIFF');
+        view.setUint32(4, 36 + samples.length * 2, true);
+        writeString(view, 8, 'WAVE');
+        writeString(view, 12, 'fmt ');
+        view.setUint32(16, 16, true);
+        view.setUint16(20, 1, true);
+        view.setUint16(22, 1, true);
+        view.setUint32(24, sampleRate, true);
+        view.setUint32(28, sampleRate * 2, true);
+        view.setUint16(32, 2, true);
+        view.setUint16(34, 16, true);
+        writeString(view, 36, 'data');
+        view.setUint32(40, samples.length * 2, true);
+        let index = 44;
+        for (let i = 0; i < samples.length; i++, index += 2) {
+            let s = Math.max(-1, Math.min(1, samples[i]));
+            view.setInt16(index, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
+        }
+        return new Blob([view], { type: 'audio/wav' });
+    }
+</script>
+
+</body>
+</html>

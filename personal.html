@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Adriatik – Personal-Dashboard (/personal)</title>
+    <style>
+        :root {
+            --primary: #0369a1;
+            --primary-dark: #0c4a6e;
+            --bg: #f1f5f9;
+            --card-bg: #ffffff;
+            --text: #0f172a;
+            --border: #cbd5e1;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 12px;
+            font-size: 18px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 920px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        header {
+            background: #0f172a;
+            color: white;
+            padding: 16px;
+            border-radius: 16px;
+            margin-bottom: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        @media (min-width: 640px) {
+            header {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+                padding: 18px 20px;
+            }
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: clamp(20px, 4.8vw, 25px);
+        }
+
+        .header-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .btn-back, .btn-refresh {
+            flex: 1;
+            text-align: center;
+            padding: 11px 14px;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 15px;
+            white-space: nowrap;
+        }
+
+        @media (min-width: 640px) {
+            .btn-back, .btn-refresh {
+                flex: initial;
+            }
+        }
+
+        .btn-back {
+            background: #15803d;
+            color: white;
+            text-decoration: none;
+        }
+
+        .btn-refresh {
+            background: #0284c7;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* Statistik-Karten */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        @media (min-width: 600px) {
+            .stats-grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 12px;
+            }
+        }
+
+        .stat-box {
+            background: white;
+            padding: 12px;
+            border-radius: 12px;
+            border: 2px solid var(--border);
+            text-align: center;
+        }
+
+        .stat-num {
+            font-size: clamp(24px, 6vw, 28px);
+            font-weight: bold;
+            color: var(--primary-dark);
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: #475569;
+            font-weight: 600;
+        }
+
+        /* Abteilungs-Filter-Tabs (2 Spalten auf Handy, flexibel auf Tablet/PC) */
+        .filter-bar {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .filter-bar .filter-btn:first-child {
+            grid-column: 1 / -1;
+        }
+
+        @media (min-width: 600px) {
+            .filter-bar {
+                display: flex;
+                flex-wrap: wrap;
+            }
+            .filter-bar .filter-btn:first-child {
+                grid-column: auto;
+            }
+        }
+
+        .filter-btn {
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: 2px solid var(--primary);
+            background: white;
+            color: var(--primary-dark);
+            font-weight: bold;
+            font-size: 15px;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .filter-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Aufgaben-Karten */
+        .task-card {
+            background: white;
+            border-radius: 14px;
+            padding: 14px 16px;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+            border-left: 8px solid var(--primary);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        @media (min-width: 600px) {
+            .task-card {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+                padding: 16px 18px;
+            }
+        }
+
+        .task-card.dept-Housekeeping { border-left-color: #0284c7; }
+        .task-card.dept-Rezeption { border-left-color: #7c3aed; }
+        .task-card.dept-Technik { border-left-color: #ea580c; }
+        .task-card.dept-Wellness { border-left-color: #db2777; }
+
+        .task-card.erledigt {
+            opacity: 0.6;
+            border-left-color: #16a34a;
+            background: #f8fafc;
+        }
+
+        .task-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .task-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+
+        .room-badge {
+            background: #0f172a;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .dept-pill {
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            background: #e0f2fe;
+            color: #0369a1;
+        }
+
+        .task-text {
+            font-size: clamp(17px, 4.4vw, 19px);
+            font-weight: 500;
+            overflow-wrap: break-word;
+            word-wrap: break-word;
+        }
+
+        .task-actions {
+            display: flex;
+            gap: 8px;
+            width: 100%;
+        }
+
+        @media (min-width: 600px) {
+            .task-actions {
+                width: auto;
+                flex-shrink: 0;
+            }
+        }
+
+        .btn-done {
+            flex: 1;
+            background: #15803d;
+            color: white;
+            border: none;
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        @media (min-width: 600px) {
+            .btn-done {
+                flex: initial;
+            }
+        }
+
+        .btn-del {
+            background: #fee2e2;
+            color: #b91c1c;
+            border: 1px solid #fca5a5;
+            padding: 12px 14px;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>🏨 Hotel Adriatik – Personal-Leitstand</h1>
+        <div class="header-actions">
+            <a href="/" class="btn-back">⬅ Gäste-App</a>
+            <button class="btn-refresh" onclick="ladeAufgaben()">🔄 Aktualisieren</button>
+        </div>
+    </header>
+
+    <!-- ÜBERSICHT ZÄHLER -->
+    <div class="stats-grid">
+        <div class="stat-box">
+            <div class="stat-num" id="countOffen">0</div>
+            <div class="stat-label">Offene Aufträge</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-num" id="countHousekeeping">0</div>
+            <div class="stat-label">Housekeeping</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-num" id="countRezeption">0</div>
+            <div class="stat-label">Rezeption &amp; Spa</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-num" id="countTechnik">0</div>
+            <div class="stat-label">Technik</div>
+        </div>
+    </div>
+
+    <!-- FILTER FÜR TABLETS & SMARTPHONES DER ABTEILUNGEN -->
+    <div class="filter-bar">
+        <button class="filter-btn active" onclick="setzeFilter('Alle', this)">Alle Abteilungen</button>
+        <button class="filter-btn" onclick="setzeFilter('Housekeeping', this)">🛏️ Housekeeping</button>
+        <button class="filter-btn" onclick="setzeFilter('Rezeption', this)">🛎️ Rezeption</button>
+        <button class="filter-btn" onclick="setzeFilter('Technik', this)">🔧 Technik</button>
+        <button class="filter-btn" onclick="setzeFilter('Wellness', this)">💆 Wellness</button>
+    </div>
+
+    <!-- AUFGABENLISTE -->
+    <div id="aufgabenContainer">Lade Live-Aufträge...</div>
+</div>
+
+<script>
+    let alleAufgaben = [];
+    let aktiverFilter = "Alle";
+
+    function setzeFilter(abteilung, btnElement) {
+        aktiverFilter = abteilung;
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btnElement.classList.add('active');
+        renderAufgaben();
+    }
+
+    async function ladeAufgaben() {
+        const res = await fetch('/daten');
+        const daten = await res.json();
+        alleAufgaben = daten.offene_aufgaben || [];
+
+        const offen = alleAufgaben.filter(a => a.status === "Offen");
+        document.getElementById("countOffen").innerText = offen.length;
+        document.getElementById("countHousekeeping").innerText = offen.filter(a => a.abteilung === "Housekeeping").length;
+        document.getElementById("countRezeption").innerText = offen.filter(a => a.abteilung === "Rezeption" || a.abteilung === "Wellness").length;
+        document.getElementById("countTechnik").innerText = offen.filter(a => a.abteilung === "Technik").length;
+
+        renderAufgaben();
+    }
+
+    function renderAufgaben() {
+        const container = document.getElementById("aufgabenContainer");
+        let gefiltert = [...alleAufgaben].reverse();
+
+        if (aktiverFilter !== "Alle") {
+            gefiltert = gefiltert.filter(a => a.abteilung === aktiverFilter);
+        }
+
+        if (gefiltert.length === 0) {
+            container.innerHTML = `<div class="task-card"><p style="margin:0;">Keine Aufträge in dieser Ansicht vorhanden.</p></div>`;
+            return;
+        }
+
+        container.innerHTML = gefiltert.map(a => `
+            <div class="task-card dept-${a.abteilung} ${a.status === 'Erledigt' ? 'erledigt' : ''}">
+                <div class="task-content">
+                    <div class="task-meta">
+                        <span class="room-badge">🚪 Zimmer ${a.zimmer}</span>
+                        <span class="dept-pill">${a.abteilung}</span>
+                        <span style="font-size: 14px; color: #64748b;">🕒 ${a.zeit} Uhr</span>
+                    </div>
+                    <div class="task-text">${a.anliegen}</div>
+                </div>
+                <div class="task-actions">
+                    ${a.status === "Offen"
+                        ? `<button class="btn-done" onclick="erledigen(${a.id})">✔ Erledigt</button>`
+                        : `<span style="color:#15803d; font-weight:bold; align-self:center; flex:1; text-align:center;">✅ Erledigt</span>`
+                    }
+                    <button class="btn-del" onclick="loeschen(${a.id})">🗑️</button>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    async function erledigen(id) {
+        await fetch(`/erledigt/${id}`, { method: 'POST' });
+        ladeAufgaben();
+    }
+
+    async function loeschen(id) {
+        await fetch(`/aufgabe/${id}`, { method: 'DELETE' });
+        ladeAufgaben();
+    }
+
+    window.onload = ladeAufgaben;
+    setInterval(ladeAufgaben, 8000);
+</script>
+
+</body>
+</html>
